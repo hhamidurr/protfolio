@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
+
 import { useEffect, useState } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -9,7 +9,7 @@ import { FaGithub } from "react-icons/fa6";
 function TypingText({ text = "", speed = 80 }) {
   const [display, setDisplay] = useState("");
   const [index, setIndex] = useState(0);
-  const [isDeleting] = useState(false);
+ 
 
   useEffect(() => {
     let mounted = true;

@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 
 function Navber() {
     return ( 
-        <nav className="flex justify-center gap-10 text-[16px] sm:w-[770px] md:w-[1026px] lg:w-[1280px] xl:w-[1730px] mx-auto font-semibold items-center bg-[#d7d7d7e1] backdrop-blur-sm text-[#11111175] py-[10px] border-b-2">
+        <nav className="flex justify-center gap-55 text-[16px] sm:w-[770px] md:w-[1026px] lg:w-[1280px] xl:w-[1730px] mx-auto font-semibold items-center bg-[#d7d7d7e1] backdrop-blur-sm text-[#11111175] py-[10px] border-b-2">
             <div className="mr-[500px]  ">
                 <svg width="50" height="50" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
                     <defs>
