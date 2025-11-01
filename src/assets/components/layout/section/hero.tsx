@@ -1,15 +1,11 @@
-
 import { useEffect, useState } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import { FaLinkedin } from "react-icons/fa";
-import { FaFacebookSquare } from "react-icons/fa";
-import { FaGithub } from "react-icons/fa6";
+import { FaLinkedin, FaFacebookSquare, FaGithub } from "react-icons/fa";
 
 function TypingText({ text = "", speed = 80 }) {
   const [display, setDisplay] = useState("");
   const [index, setIndex] = useState(0);
- 
 
   useEffect(() => {
     let mounted = true;
@@ -20,21 +16,18 @@ function TypingText({ text = "", speed = 80 }) {
       }, speed);
       return () => clearTimeout(timeout);
     }
-
-    // stop when done (you can add loop behavior here if you want)
     return () => {
       mounted = false;
     };
   }, [index, text, speed]);
 
-  // initially start typing
   useEffect(() => {
     setDisplay("");
     setIndex(1);
   }, [text]);
 
   return (
-    <p className="text-[20px] font-bold flex items-center gap-2">
+    <p className="text-lg sm:text-xl font-bold flex items-center gap-2">
       <span>{display}</span>
       <span
         aria-hidden="true"
@@ -42,17 +35,12 @@ function TypingText({ text = "", speed = 80 }) {
       />
       <style>{`
         .typing-cursor {
-          border-right: 2px solid rgba(31, 41, 55, 1); /* dark cursor */
+          border-right: 2px solid rgba(31, 41, 55, 1);
           animation: blink 1s step-end infinite;
         }
         @keyframes blink {
-          from,
-          to {
-            border-color: transparent;
-          }
-          50% {
-            border-color: rgba(31, 41, 55, 1);
-          }
+          from, to { border-color: transparent; }
+          50% { border-color: rgba(31, 41, 55, 1); }
         }
       `}</style>
     </p>
@@ -65,48 +53,48 @@ function Hero() {
   }, []);
 
   return (
-    <div className="relative sm:w-[770px] md:w-[1026px] lg:w-[1280px] xl:w-[1730px] h-[822px] mx-auto bg-[#D7D7D7] flex justify-between items-center overflow-hidden">
-      {/* Left text part */}
-      <div className="w-[70%] text-center  mb-[140px]" data-aos="fade-right">
-        <span className="text-[40px] font-bold" data-aos="zoom-in-up">Hi, I am</span>
-        <h1 className="text-[64px] font-bold">Hamidur Rohman</h1>
+    <div>
+      {/* Main Hero Section */}
+      <div className="w-full min-h-[800px] bg-[#D7D7D7] flex flex-col-reverse md:flex-row  justify-center items-center sm:px-10 lg:px-20  md:py-0">
+        {/* Left Text Part */}
+        <div className="text-center md:text-left md:w-1/2 flex flex-col items-center md:items-start gap-4">
+          <span className="text-3xl sm:text-4xl font-bold">Hi, I am</span>
+          <h1 className="text-4xl sm:text-6xl font-extrabold">
+            Hamidur Rohman
+          </h1>
 
-        {/* Replace this with typing component */}
-        <div className="flex justify-center ">
+          <TypingText text="Front-end / Back-end Developer" speed={40} />
 
-        <TypingText text="Front-end / Back-end Developer" speed={40} />
+          {/* Social Icons */}
+          <div className="flex justify-center md:justify-start gap-6 py-4 mt-6">
+            <FaGithub className="text-[32px] hover:text-black transition-all duration-300 hover:scale-110 cursor-pointer" />
+            <FaLinkedin className="text-[32px] hover:text-blue-700 transition-all duration-300 hover:scale-110 cursor-pointer" />
+            <FaFacebookSquare className="text-[32px] hover:text-blue-600 transition-all duration-300 hover:scale-110 cursor-pointer" />
+          </div>
         </div>
 
-        {/* Social Icons */}
-        <div className="flex justify-center gap-6 py-4 my-10" data-aos="zoom-in">
-          <FaGithub className="text-[40px] hover:text-black transition-all duration-300 hover:scale-110" />
-          <FaLinkedin className="text-[40px] transition-all duration-300 hover:scale-110" />
-          <FaFacebookSquare className="text-[40px] transition-all duration-300 hover:scale-110" />
+        {/* Right Image Part */}
+        <div className="relative w-[250px] sm:w-[350px] md:w-[450px] lg:w-[550px] aspect-square rounded-full border-4 border-white bg-black overflow-hidden sm:mt-[40px] mb-10 md:mb-0">
+          <img
+            className="absolute inset-0 w-full h-full object-cover"
+            src="/image/WhatsApp Image 2025-06-26 at 5.51.08 PM.png"
+            alt="hero-img"
+          />
         </div>
       </div>
 
-      {/* Image part */}
-      <div className="relative bg-black w-[1300px] h-full rotate-[10deg] overflow-hidden" data-aos="fade-left">
-        <img
-          className="absolute rotate-[-10deg] w-[560px] h-[580px] mt-[100px] ml-[50px] object-cover rounded-xl"
-          src="/image/WhatsApp Image 2025-06-26 at 5.51.08 PM.png"
-          alt="hero-img"
-        />
-      </div>
-
-      {/* Bottom Section */}
-      <div className="absolute bottom-0 left-0 w-full h-[200px] bg-[#1d1d1d] px-16 py-[10px]" data-aos="fade-up">
-        <h2 className="text-white text-[16px] font-bold py-2">IT BERRIES</h2>
-        <p className="text-white/60 pb-4 max-w-[1000px]">
+      {/* Bottom Info Section */}
+      <div className="w-full bg-[#1d1d1d] px-6 sm:px-12 md:px-40 py-10">
+        <h2 className="text-white text-[18px] font-bold mb-2">IT BERRIES</h2>
+        <p className="text-white/60 text-sm sm:text-base max-w-3xl mb-4">
           Nulla in velit a metus rhoncus tempus. Nulla congue nulla vel sem
           varius finibus. Sed ornare sit amet lorem sed viverra. In vel urna
           quis libero viverra facilisis ut ac est. Morbi commodo, eros in
           dignissim tempus, lacus odio rutrum augue, in semper sem magna quis
           tellus. Etiam enim erat, suscipit eu semper a, dictum sit amet elit.
-          Nunc egestas nisi eget enim gravida facilisis. Pellentesque laoreet
-          varius turpis vel pharetra.
+          Nunc egestas nisi eget enim gravida facilisis.
         </p>
-        <button className="text-white text-[12px] font-semibold border px-[12px] py-1 rounded-md hover:bg-white hover:text-black transition-all duration-300">
+        <button className="text-white text-[12px] sm:text-[14px] font-semibold border px-[12px] py-2 rounded-md hover:bg-white hover:text-black transition-all duration-300">
           READ MORE
         </button>
       </div>

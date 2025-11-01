@@ -4,28 +4,32 @@ import { CiLinkedin } from "react-icons/ci";
 import { IoLogoInstagram } from "react-icons/io5";
 import { MdOutlineMail } from "react-icons/md";
 
-
 function Footer() {
-    return ( 
-        <>
-            <div className="bg-black w-full sm:w-[770px] md:w-[1024px] lg:w-[1280px] xl:w-[1730px]  h-[270px] text-white flex justify-center items-center mb-[30px] mx-auto">
-                <div className="w-[700px]" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
-                    <div className="text-center w-[170px] cursor-pointer mx-auto mb-[30px]">
-                        <CgChevronDoubleUp className="mx-auto"/>
-                        <h4 className="text-center">BACK TO TOP</h4>
-                    </div>
-                    <div className="flex justify-center mb-[30px] gap-3 text-4xl">
-                        <LiaFacebookSquare />
-                        <CiLinkedin />
-                        <IoLogoInstagram />
-                        <MdOutlineMail />
-                    </div>
-                    <p className="text-center">@2025 HAMIDUR ROHMAN - All Rights Reserved.</p>
-                </div>
-            </div>
+  return (
+    <footer className="bg-black w-full text-white py-12">
+      <div className="max-w-4xl mx-auto px-4 flex flex-col items-center gap-8">
+        
+        {/* Back to Top */}
+        <div className="text-center cursor-pointer flex flex-col items-center gap-2" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+          <CgChevronDoubleUp className="text-3xl sm:text-4xl mx-auto" />
+          <h4 className="text-base sm:text-lg font-semibold">BACK TO TOP</h4>
+        </div>
 
-        </>
-     );
+        {/* Social Icons */}
+        <div className="flex justify-center gap-6 text-3xl sm:text-4xl">
+          <LiaFacebookSquare className="hover:text-gray-400 transition" />
+          <CiLinkedin className="hover:text-gray-400 transition" />
+          <IoLogoInstagram className="hover:text-gray-400 transition" />
+          <MdOutlineMail className="hover:text-gray-400 transition" />
+        </div>
+
+        {/* Footer Text */}
+        <p className="text-center text-sm sm:text-base">
+          © 2025 HAMIDUR ROHMAN - All Rights Reserved.
+        </p>
+      </div>
+    </footer>
+  );
 }
 
 export default Footer;

@@ -1,32 +1,61 @@
 function Contact() {
-    return ( 
-        <div className="mx-auto my-[120px] sm:w-[770px] md:w-[1024px] lg:w-[1280px] xl:w-[1730px]"> 
-            <div className=" flex justify-center ">
-                <div className="sm:w-[550px]" >
-                    <div className="my-[20px] flex justify-center">
-                        <button className="mb-[30px] border-4 text-[29px] font-semibold text-center py-[5px] w-[300px] tracking-[.30em] rounded-2xl ">CONTACT</button>
-                    </div>
-                    <div className="flex justify-center mb-[50px]">
-                            <p className="w-[800px] leading-[26px] text-center">Nulla in velit a metus rhoncus tempus. Nulla congue nulla vel sem varius finibus. Sed ornare sit amet lorem sed viverra. In vel urna quis libero viverra facilisis ut ac est.</p>
-                    </div>
-                    <div className="flex justify-center">
-                        <img src="public/image/separatorBlack 2.svg" alt="" />
-                    </div>
-                </div>
-            </div>
-            <div className="flex justify-center ">
-                <div className="w-[600px] sm:w-[400px] h-[600px] mb-[50px]">
-                    <form className=" grid grid-cols-1 gap-[70px] mb-[50px]">
-                        <input className="border-b-4 sm:border-b-2 md:border-b-2 lg:border-b-4 outline-none border-l-4 sm:border-l-2 md:border-l-2 lg:border-l-4 py-[10px] px-[10px]" type="text" placeholder="ENTER YOUR NAME*"/>
-                        <input className="border-b-4 sm:border-b-2 md:border-b-2 lg:border-b-4 outline-none border-l-4 sm:border-l-2 md:border-l-2 lg:border-l-4 py-[10px] px-[10px]" type="text" placeholder="ENTER YOUR EMAIL*"/>
-                        <input className="border-b-4 sm:border-b-2 md:border-b-2 lg:border-b-4 outline-none border-l-4 sm:border-l-2 md:border-l-2 lg:border-l-4 py-[10px] px-[10px]" type="emaile" placeholder="PHONE NUMBER"/>
-                        <input className="border-b-4 sm:border-b-2 md:border-b-2 lg:border-b-4 outline-none border-l-4 sm:border-l-2 md:border-l-2 lg:border-l-4 pt-[10px] pb-[70px] px-[10px] " type="text" placeholder="YOUR MESSAGE*"/>
-                        <button className="border-x-3 sm:border-x-2 md:border-x-2 lg:border-x-4 outline-none w-[250px] cursor-pointer font-semibold mx-auto py-[10px] px-[50px] text-[24px]">SUBMIT</button>
-                    </form>
-                </div> 
-            </div>
+  return (
+    <div className="w-full px-4 sm:px-6 md:px-12 lg:px-16 py-16">
+      {/* Title */}
+      <div className="flex justify-center mb-12">
+        <button className="border-4 text-2xl sm:text-3xl md:text-[29px] font-semibold text-center py-2 w-[200px] sm:w-[300px] tracking-[.30em] rounded-2xl">
+          CONTACT
+        </button>
+      </div>
+
+      {/* Description */}
+      <div className="flex justify-center mb-8">
+        <p className="text-center text-base sm:text-lg md:text-[18px] leading-relaxed max-w-3xl">
+          Nulla in velit a metus rhoncus tempus. Nulla congue nulla vel sem varius
+          finibus. Sed ornare sit amet lorem sed viverra. In vel urna quis libero
+          viverra facilisis ut ac est.
+        </p>
+      </div>
+
+      {/* Separator */}
+      <div className="flex justify-center mb-12">
+        <img src="/image/separatorBlack 2.svg" alt="separator" className="w-32 sm:w-40" />
+      </div>
+
+      {/* Form */}
+      <div className="flex justify-center">
+        <div className="w-full max-w-md sm:max-w-lg">
+          <form className="grid grid-cols-1 gap-6">
+            <input
+              className="border-b-2 sm:border-b-2 md:border-b-2 lg:border-b-4 border-l-2 lg:border-l-4 py-2 px-3 outline-none"
+              type="text"
+              placeholder="ENTER YOUR NAME*"
+            />
+            <input
+              className="border-b-2 sm:border-b-2 md:border-b-2 lg:border-b-4 border-l-2 lg:border-l-4 py-2 px-3 outline-none"
+              type="email"
+              placeholder="ENTER YOUR EMAIL*"
+            />
+            <input
+              className="border-b-2 sm:border-b-2 md:border-b-2 lg:border-b-4 border-l-2 lg:border-l-4 py-2 px-3 outline-none"
+              type="text"
+              placeholder="PHONE NUMBER"
+            />
+            <textarea
+              className="border-b-2 sm:border-b-2 md:border-b-2 lg:border-b-4 border-l-2 lg:border-l-4 py-2 px-3 h-40 outline-none resize-none"
+              placeholder="YOUR MESSAGE*"
+            ></textarea>
+            <button
+              type="submit"
+              className="w-full sm:w-1/2 mx-auto py-3 px-6 text-lg sm:text-xl font-semibold border-2 rounded-lg hover:bg-black hover:text-white transition"
+            >
+              SUBMIT
+            </button>
+          </form>
         </div>
-     );
+      </div>
+    </div>
+  );
 }
 
 export default Contact;
